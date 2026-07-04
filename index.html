@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yekola Apprends à ton rythme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Yekola</div>
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                <li><a href="#temoignages">Témoignages</a></li>
+                <li><a href="#tarifs">Tarifs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--section hero-->
+       <section class="hero">
+            <div class="hero-texte">
+                <h1>Apprends à ton rythme, atteins tes objectifs</h1>
+                <p>Des cours pratiques en développement web, data et design, conçus pour s'intégrer dans ton emploi.</p>
+                <a href="#tarifs" class="btn-cta">Commencer gratuitement</a>
+            </div>
+
+            <div class="hero-visuel">
+                <div class="carte-progression">
+                    <p class="progression-label">Ton parcours</p>
+                    <div class="barre-progression">
+                        <div class="barre-remplie" style="--progression: 75%"></div>
+                    </div>
+                    <p class="progression-texte">75% complété Développement Web</p>
+                </div>
+            </div>
+        </section>
+        
+
+        <!--Section Fonctionnalités (3 colonnes avec icônes)-->
+        <section class="fonctionnalites" id="fonctionnalites">
+            <h2>Pourquoi apprendre avec Yekola</h2>
+
+            <div class="grille-fonctionnalites">
+                <article class="fonctionnalite">
+                    <span class="icone" aria-hidden="true">⏱️</span>
+                    <h3>Apprends à ton rythme</h3>
+                    <p>Accède aux cours 24h/24, avance selon ton emploi du temps, sans pression de deadline.</p>
+                </article>
+
+                <article class="fonctionnalite">
+                    <span class="icone" aria-hidden="true">👩‍🏫</span>
+                    <h3>Mentors experts</h3>
+                    <p>Des formateurs actifs dans l'industrie, disponibles pour répondre à tes questions.</p>
+                </article>
+
+                <article class="fonctionnalite">
+                    <span class="icone" aria-hidden="true">🏆</span>
+                    <h3>Projets concrets</h3>
+                    <p>Construis un vrai portfolio avec des projets pratiques, pas juste des quiz théoriques.</p>
+                </article>
+            </div>
+        </section>
+
+        <!--Section Testimonials (avis clients)-->
+        <section class="testimonials" id="temoignages">
+            <h2>Ce que disent nos apprenants</h2>
+
+            <div class="grille-testimonials">
+                <blockquote class="testimonial">
+                    <p>Yekola m'a permis de me reconvertir en développeuse en 6 mois, tout en gardant mon emploi à temps plein.</p>
+                    <footer>
+                        Amina K. Développeuse front-end
+                    </footer>
+                </blockquote>
+
+                <blockquote class="testimonial">
+                    <p>La qualité des mentors fait toute la différence. J'ai enfin compris des concepts qui me bloquaient depuis des mois.</p>
+                    <footer>
+                        David M. Data analyst
+                    </footer>
+                </blockquote>
+
+                <blockquote class="testimonial">
+                    <p>Les projets pratiques m'ont donné un vrai portfolio à montrer en entretien. Ça a fait toute la différence.</p>
+                    <footer>
+                        Grace T. UX designer
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!--Section Pricing (3 plans comparés)-->
+        <section class="pricing" id="tarifs">
+            <h2>Choisis ton plan</h2>
+
+            <div class="grille-pricing">
+                <article class="plan">
+                    <h3>Découverte</h3>
+                    <p class="prix-plan">Gratuit</p>
+                    <ul>
+                        <li>Accès à 3 cours d'introduction</li>
+                        <li>Communauté d'entraide</li>
+                        <li>Certificat non inclus</li>
+                    </ul>
+                    <a href="#" class="btn-plan">Commencer</a>
+                </article>
+
+                <article class="plan plan-populaire">
+                    <span class="badge-populaire">Populaire</span>
+                    <h3>Pro</h3>
+                    <p class="prix-plan">15 000 FCFA<span class="periode">/mois</span></p>
+                    <ul>
+                        <li>Accès illimité à tous les cours</li>
+                        <li>Mentorat individuel mensuel</li>
+                        <li>Certificats reconnus</li>
+                        <li>Projets pratiques corrigés</li>
+                    </ul>
+                    <a href="#" class="btn-plan">Choisir Pro</a>
+                </article>
+
+                <article class="plan">
+                    <h3>Équipe</h3>
+                    <p class="prix-plan">45 000 FCFA<span class="periode">/mois</span></p>
+                    <ul>
+                        <li>Jusqu'à 10 apprenants</li>
+                        <li>Suivi de progression d'équipe</li>
+                        <li>Support prioritaire</li>
+                        <li>Certificats reconnus</li>
+                    </ul>
+                    <a href="#" class="btn-plan">Choisir Équipe</a>
+                </article>
+            </div>
+        </section>
+
+        <!--Section Cta-->
+        <section class="cta">
+            <h2>Prêt à commencer ton apprentissage ?</h2>
+            <p>Rejoins des milliers d'apprenants qui progressent chaque jour avec Yekola.</p>
+            <a href="#tarifs" class="btn-cta">Voir les plans</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-colonne">
+            <p class="logo-footer">Yekola</p>
+            <p>Apprends à ton rythme, où que tu sois.</p>
+        </div>
+
+        <div class="footer-colonne">
+            <h3>Liens</h3>
+            <nav aria-label="Navigation du footer">
+                <ul>
+                    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                    <li><a href="#temoignages">Témoignages</a></li>
+                    <li><a href="#tarifs">Tarifs</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="footer-colonne">
+            <h4>Contact</h4>
+            <address>
+                <p>Email : <a href="mailto:contact@yekola.cg">contact@yekola.cg</a></p>
+                <p>Téléphone : <a href="tel:+242064787887">+242 06478 7887</a></p>
+            </address>
+        </div>
+
+        <p class="copyright">&copy; 2026 Yekola. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

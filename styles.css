@@ -1,0 +1,472 @@
+/* VARIABLES CSS
+   Centralisent les valeurs réutilisées dans tout le fichier
+ */
+:root {
+    --couleur-primaire: #3730A3;
+    --couleur-accent: #F97316;
+    --couleur-texte: #1E1B2E;
+    --couleur-fond: #FAFAF9;
+    --couleur-fond-alt: #F1F0FA;
+    --espace-petit: 8px;
+    --espace-moyen: 24px;
+    --espace-grand: 64px;
+    --rayon-bordure: 8px;
+}
+
+/* RESET GLOBA*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+}
+
+a {
+    color: var(--couleur-primaire);
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Header */
+header {
+    padding: var(--espace-moyen) var(--espace-grand); /* espace haut/bas et gauche/droite */
+    background-color: var(--couleur-fond);
+    border-bottom: 1px solid #E5E5E5;
+    text-align: right; /* pousse la nav à droite, le logo restera à gauche grâce à inline-block */
+}
+
+/* Logo affiché en inline-block pour rester sur la même ligne que la nav */
+.logo {
+    display: inline-block;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--couleur-primaire);
+    float: left; /* colle le logo à gauche, pendant que le nav reste à droite via text-align */
+}
+
+/* Nav affichée en inline-block, alignée à droite par le text-align du header */
+header nav {
+    display: inline-block;
+}
+
+/* Liste de nav sans puces, items côte à côte */
+header nav ul li {
+    display: inline-block;
+    margin-left: var(--espace-moyen); /* espace entre chaque lien */
+}
+
+/* Lien de nav avec transition douce au survol */
+header nav ul li a {
+    color: var(--couleur-texte);
+    font-weight: 500;
+    transition: color 0.2s ease; /* anime le changement de couleur en douceur */
+}
+
+/* Couleur au survol d'un lien de nav */
+header nav ul li a:hover {
+    color: var(--couleur-primaire);
+}
+
+/* Efface le float une fois le header terminé, évite que les sections suivantes soient affectées */
+header::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Hero avec fond sombre distinctif, padding généreux */
+.hero {
+    background-color: var(--couleur-texte); /* fond encre, contraste avec le reste de la page */
+    color: #FFFFFF;
+    padding: var(--espace-grand) var(--espace-grand);
+    text-align: center; /* centre .hero-texte et .hero-visuel qui seront en inline-block */
+}
+
+/* Bloc texte du hero, en inline-block pour cohabiter avec le visuel */
+.hero-texte {
+    display: inline-block;
+    vertical-align: middle;
+    width: 55%;
+    text-align: left;
+    padding-right: var(--espace-moyen);
+}
+
+/* Grand titre du hero */
+.hero-texte h1 {
+    font-size: 2.75rem;
+    line-height: 1.2;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Sous-texte du hero, légèrement estompé pour hiérarchiser */
+.hero-texte p {
+    font-size: 1.1rem;
+    color: #D4D2E8; /* variante claire de l'encre, garde un bon contraste sur fond sombre */
+    margin-bottom: var(--espace-moyen);
+}
+
+/* Bouton d'appel à l'action, réutilisé à plusieurs endroits de la page */
+.btn-cta {
+    display: inline-block;
+    background-color: var(--couleur-accent);
+    color: #FFFFFF;
+    padding: 14px 28px;
+    border-radius: var(--rayon-bordure);
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+/* Assombrit légèrement le bouton CTA au survol */
+.btn-cta:hover {
+    background-color: #D9640F;
+}
+
+/* Bloc visuel du hero (carte de progression), en inline-block à côté du texte */
+.hero-visuel {
+    display: inline-block;
+    vertical-align: middle;
+    width: 40%;
+}
+
+/* Carte contenant la barre de progression */
+.carte-progression {
+    background-color: #FFFFFF;
+    color: var(--couleur-texte);
+    border-radius: var(--rayon-bordure);
+    padding: var(--espace-moyen);
+    text-align: left;
+}
+
+/* Petit label au-dessus de la barre */
+.progression-label {
+    font-weight: 600;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Piste grise de la barre de progression */
+.barre-progression {
+    background-color: #E5E5E5;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden; /* empêche la partie remplie de dépasser les coins arrondis */
+    margin-bottom: var(--espace-petit);
+}
+
+/* Partie remplie de la barre, pilotée par la variable --progression définie en HTML */
+.barre-remplie {
+    background-color: var(--couleur-accent);
+    height: 100%;
+    width: var(--progression); /* récupère la valeur définie en inline dans le HTML (75%) */
+}
+
+/* Texte sous la barre */
+.progression-texte {
+    font-size: 0.9rem;
+    color: #666666;
+}
+
+/* Section avec padding généreux et fond légèrement différent pour se démarquer du hero */
+.fonctionnalites {
+    padding: var(--espace-grand) var(--espace-grand);
+    text-align: center;
+}
+
+/* Titre de section, centré, avec espace avant les colonnes */
+.fonctionnalites h2 {
+    font-size: 2rem;
+    margin-bottom: var(--espace-grand);
+}
+
+/* Container des 3 colonnesr */
+.grille-fonctionnalites {
+    text-align: center;
+}
+
+/* colonne en inline-block, largeur fixe pour un alignement à 3 propre */
+.fonctionnalite {
+    display: inline-block;
+    vertical-align: top;
+    width: 30%;
+    padding: 0 var(--espace-moyen);
+    text-align: center;
+}
+
+/* Icône emoji agrandie pour bien ressortir visuellement */
+.fonctionnalite .icone {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Titre de chaque fonctionnalité */
+.fonctionnalite h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Texte descriptif de chaque fonctionnalité */
+.fonctionnalite p {
+    color: #555555;
+    font-size: 0.95rem;
+}
+
+/* Cible uniquement la 2e colonne : illustre les sélecteurs :nth-child demandés par le brief */
+.fonctionnalite:nth-child(2) .icone {
+    color: var(--couleur-accent);
+}
+
+/* Section avec fond légèrement teinté pour se distinguer de la section précédente */
+.testimonials {
+    background-color: var(--couleur-fond-alt);
+    padding: var(--espace-grand) var(--espace-grand);
+    text-align: center;
+}
+
+/* Titre de la section */
+.testimonials h2 {
+    font-size: 2rem;
+    margin-bottom: var(--espace-grand);
+}
+
+/* Container des 3 témoignages */
+.grille-testimonials {
+    text-align: center;
+}
+
+/* témoignage s */
+.testimonial {
+    display: inline-block;
+    vertical-align: top;
+    width: 28%;
+    background-color: #FFFFFF;
+    padding: var(--espace-moyen);
+    border-radius: var(--rayon-bordure);
+    margin: 0 8px;
+    text-align: left;
+    border-left: 4px solid var(--couleur-primaire); /* bordure distinctive côté citation */
+}
+
+/* Texte de la citation elle-même */
+.testimonial p {
+    font-size: 0.95rem;
+    color: var(--couleur-texte);
+    margin-bottom: var(--espace-petit);
+    font-style: italic; /* renforce visuellement que c'est une citation */
+}
+
+/* Nom et rôle de la personne citée */
+.testimonial footer {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--couleur-primaire);
+}
+
+/* Sélecteur combinateur ">" : cible uniquement le premier <p> enfant DIRECT de .testimonial */
+.testimonial > p:first-of-type {
+    font-size: 1rem;
+}
+
+/* Section pricing, padding généreux */
+.pricing {
+    padding: var(--espace-grand) var(--espace-grand);
+    text-align: center;
+}
+
+/* Titre de section */
+.pricing h2 {
+    font-size: 2rem;
+    margin-bottom: var(--espace-grand);
+}
+
+/* Container des 3 plans */
+.grille-pricing {
+    text-align: center;
+}
+
+/* Chaque plan en inline-block, largeur fixe pour 3 colonnes */
+.plan {
+    display: inline-block;
+    vertical-align: top;
+    width: 28%;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: var(--rayon-bordure);
+    padding: var(--espace-moyen);
+    margin: 0 8px;
+    text-align: left;
+    position: relative;
+}
+
+/* Plan populaire : bordure colorée et légèrement surélevé pour le distinguer */
+.plan-populaire {
+    border: 2px solid var(--couleur-accent);
+    transform: translateY(-8px);
+}
+
+/* Badge "Populaire" positionné en haut de la carte */
+.badge-populaire {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--couleur-accent);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+/* Nom du plan */
+.plan h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Prix affiché en grand */
+.prix-plan {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--couleur-primaire);
+    margin-bottom: var(--espace-moyen);
+}
+
+/* "/mois" affiché plus petit et discret à côté du prix */
+.periode {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #888888;
+}
+
+/* Liste des avantages de chaque plan */
+.plan ul {
+    margin-bottom: var(--espace-moyen);
+}
+
+/* Chaque avantage avec un léger espacement vertical */
+.plan ul li {
+    padding: 6px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+/* Bouton d'action de chaque plan, pleine largeur */
+.btn-plan {
+    display: block;
+    text-align: center;
+    background-color: var(--couleur-fond-alt);
+    color: var(--couleur-primaire);
+    padding: 12px;
+    border-radius: var(--rayon-bordure);
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+/* Sélecteur combinateur "+" : cible le bouton SEULEMENT s'il suit directement une <ul> */
+.plan ul + .btn-plan {
+    margin-top: 0;
+}
+
+/* Bouton du plan populaire stylisé différemment grâce au combinateur descendant */
+.plan-populaire .btn-plan {
+    background-color: var(--couleur-accent);
+    color: #FFFFFF;
+}
+
+/* Survol du bouton pricing standard */
+.btn-plan:hover {
+    background-color: #E5E3F5;
+}
+
+/* Section CTA, fond coloré fort pour capter l'attention avant le footer */
+.cta {
+    background-color: var(--couleur-primaire);
+    color: #FFFFFF;
+    text-align: center;
+    padding: var(--espace-grand) var(--espace-grand);
+}
+
+/* Titre du CTA */
+.cta h2 {
+    font-size: 2rem;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Sous-texte du CTA */
+.cta p {
+    font-size: 1.1rem;
+    color: #D4D2E8;
+    margin-bottom: var(--espace-moyen);
+}
+
+/* Footer principal, fond sombre cohérent avec le hero */
+footer {
+    background-color: var(--couleur-texte);
+    color: #CCCAD9;
+    padding: var(--espace-grand) var(--espace-grand) var(--espace-moyen);
+}
+
+/* Chaque colonne du footer en inline-block, largeur fixe pour 3 colonnes */
+.footer-colonne {
+    display: inline-block;
+    vertical-align: top;
+    width: 30%;
+    padding-right: var(--espace-moyen);
+}
+
+/* Logo répété dans le footer */
+.logo-footer {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #FFFFFF;
+    margin-bottom: var(--espace-petit);
+}
+
+/* Titres de colonnes du footer (Liens, Contact) */
+footer h4 {
+    color: #FFFFFF;
+    margin-bottom: var(--espace-petit);
+    font-size: 1rem;
+}
+
+/* Liens du footer, espacés verticalement */
+footer nav ul li {
+    margin-bottom: 8px;
+}
+
+/* Couleur des liens du footer, plus discrète que les liens principaux */
+footer a {
+    color: #CCCAD9;
+}
+
+/* Survol des liens du footer */
+footer a:hover {
+    color: var(--couleur-accent);
+}
+
+/* Ligne de copyright en bas, sur toute la largeur */
+.copyright {
+    display: block;
+    text-align: center;
+    margin-top: var(--espace-grand);
+    padding-top: var(--espace-moyen);
+    border-top: 1px solid #33304A;
+    font-size: 0.85rem;
+    color: #8886A0;
+}
